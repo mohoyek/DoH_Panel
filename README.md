@@ -1,168 +1,142 @@
 # DoH Gateway
 
-DNS-over-HTTPS gateway on Cloudflare Workers. Resolve blocked domains straight
-from your browser. No install, no extension, no VPN.
-
 [![Deploy to Cloudflare](https://img.shields.io/badge/Deploy%20to-Cloudflare-F6821F?logo=cloudflare&logoColor=white)](https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2Fmohoyek%2FDoH_Panel)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](LICENSE)
-[![Made with AI](https://img.shields.io/badge/Made%20with-AI%20by%20Freebuff-3b82f6.svg)](#credits--ai-disclosure)
-[![Deploy workflow](https://github.com/mohoyek/DoH_Panel/actions/workflows/deploy.yml/badge.svg)](https://github.com/mohoyek/DoH_Panel/actions/workflows/deploy.yml)
+[![Made with AI](https://img.shields.io/badge/Made%20with-AI%20by%20Freebuff-3b82f6.svg)](#ساخته-شده-با-هوش-مصنوعی)
+
+**این سایت به تو می‌گوید یک دامنه چه IP دارد، حتی وقتی اینترنت تو جواب DNS را مسدود می‌کند.**
+
+بدون نصب. بدون افزونه. بدون VPN. فقط مرورگر.
+
+![پنل DoH Gateway](docs/screenshot.png)
 
 ---
 
-## فارسی
+## این ابزار چه کار می‌کند؟
 
-**DoH Gateway** یک Worker روی Cloudflare است که کوئری DNS شما را داخل HTTPS
-می‌فرستد و پاسخ خام DNS را برمی‌گرداند. وقتی ISP یا دولت کوئری DNS را مسدود
-می‌کند، مرورگر شما نمی‌تواند IP سایت‌هایی مثل `twitter.com`، `youtube.com` یا
-`telegram.org` را پیدا کند. این پنل همان کوئری را از راه DoH انجام می‌دهد.
+وقتی یک آدرس را در مرورگر می‌نویسی، اول باید IP آن سایت را پیدا کنی. این کار
+اسمش «DNS» است. در ایران بعضی وقت‌ها این مرحله را مسدود می‌کنند و سایت باز
+نمی‌شود.
 
-- پنل کامل فارسی و راست‌به‌چپ، با فونت Vazirmatn به‌صورت میزبانی‌شده (بدون CDN).
-- ابزار کوئری با کدگذاری و کدگشایی کامل wire-format در جاوااسکریپت خالص.
-- پشتیبانی از POST (باینری) و GET (base64url)، مطابق RFC 8484.
-- حالت تاریک و روشن، ذخیره‌شده در `localStorage`.
-- مجوز MIT.
+این پنل همان پرسش را از راه امن (HTTPS) از یک سرور دیگر می‌پرسد و جواب را به
+تو نشان می‌دهد. فقط همین.
 
-### راه‌اندازی در ۶۰ ثانیه
+---
 
-1. این ریپو را **Fork** کنید.
-2. در GitHub: `Settings → Secrets and variables → Actions` و دو secret بسازید:
-   - `CLOUDFLARE_API_TOKEN` — از [پروفایل Cloudflare](https://dash.cloudflare.com/profile/api-tokens) با قالب **Edit Cloudflare Workers**.
-   - `CLOUDFLARE_ACCOUNT_ID` — از آدرس داشبورد: `dash.cloudflare.com/<ACCOUNT_ID>`.
-3. یک commit به `main` بزنید. GitHub Actions خودکار دیپلوی می‌کند.
-4. آدرس `https://doh-gateway.<ACCOUNT_ID>.workers.dev` را باز کنید.
+## استفاده در ۳۰ ثانیه
 
+1. آدرس همین سایت را در مرورگر باز کن.
+2. در کادر «نام دامنه» بنویس: `twitter.com`
+3. نوع رکورد را روی `A` بگذار. (برای شروع همین کافی است.)
+4. دکمه **Resolve** را بزن.
+5. نتیجه را ببین. جلوی هر خط یک IP است. با دکمه **copy** آن را کپی کن.
 
-### اجرای محلی
+همین. اگر پاسخی دیدی، یعنی DNS محلی تو مشکل دارد، نه سایت.
+
+نکته‌های کوچک:
+
+- اگر خطا دیدی، اول نام دامنه را ساده بنویس، بدون `https://` و بدون `/`.
+- برای سایت‌هایی که IP نسخه ۶ دارند، نوع `AAAA` را انتخاب کن.
+- برای ایمیل، نوع `MX` را انتخاب کن.
+- دکمه بالای صفحه بین حالت تاریک و روشن جابه‌جا می‌کند.
+
+---
+
+## نصب برای خودت (۵ قدم)
+
+1. دکمه **Fork** را بالای همین صفحه بزن. یک کپی از پروژه در حساب خودت ساخته می‌شود.
+2. برو به `Settings` → `Secrets and variables` → `Actions` → `New repository secret`.
+3. دو مقدار بساز:
+   - `CLOUDFLARE_API_TOKEN` — از صفحه توکن‌های Cloudflare. قالب **Edit Cloudflare Workers** را انتخاب کن.
+   - `CLOUDFLARE_ACCOUNT_ID` — در آدرس داشبورد Cloudflare پیدا می‌شود: `dash.cloudflare.com/<ACCOUNT_ID>`
+4. در فورک خودت یک تغییر کوچک بده و ذخیره کن (مثلاً یک حرف در README). GitHub Actions خودش پروژه را منتشر می‌کند.
+5. برو به `Actions` و منتظر بمان تا تیک سبز بیاید. بعد آدرس `https://doh-gateway.<ACCOUNT_ID>.workers.dev` را باز کن.
+
+اگر خطا دیدی، وارد `Actions` شو و پیام خطا را بخوان. پیام‌ها فارسی نیستند، ولی
+می‌گویند کدام مقدار کم است.
+
+---
+
+## اجرا روی کامپیوتر خودت
 
 ```bash
 npm install
 npx wrangler dev
-# http://127.0.0.1:8787
 ```
 
-### تست سریع با curl
-
-```bash
-# POST باینری
-curl -s -o /dev/null -w '%{http_code}\n' \
-  -H 'content-type: application/dns-message' \
-  --data-binary @query.bin \
-  http://127.0.0.1:8787/dns-query
-```
+پنل روی `http://127.0.0.1:8787` باز می‌شود.
 
 ---
 
-## English
+## چرا این پروژه؟
 
-**DoH Gateway** is a Cloudflare Worker that proxies DNS-over-HTTPS (RFC 8484).
-It takes a DNS query from the browser, forwards it to Cloudflare's DoH endpoint,
-and returns the raw binary DNS answer with CORS enabled. The panel is a single
-RTL-first page that builds and parses DNS messages in plain JavaScript.
+در ایران فیلتر کردن DNS جلوی باز شدن بعضی سایت‌ها را می‌گیرد. جواب DNS در
+شبکه معمولی رمزنگاری ندارد، پس معلوم نیست جواب واقعی است یا جعلی. این پروژه
+همان پرسش را داخل اتصال رمزنگاری‌شده می‌فرستد و جواب واقعی را نشان می‌دهد.
 
-### 60-second quick start
+این ابزار VPN نیست. فقط پرسش DNS را از راه دیگر می‌فرستد. ترافیک دیگر تو را
+عبور نمی‌دهد.
 
-```bash
-git clone https://github.com/mohoyek/DoH_Panel.git
-cd DoH_Panel
-npm install
-npx wrangler login
-npx wrangler deploy --minify
-```
+---
 
-Then open `https://doh-gateway.<your-account>.workers.dev`.
+## ساخته شده با هوش مصنوعی
 
-For CI deploys, add the two secrets above and push to `main`.
+این پروژه را کامل یک عامل هوش مصنوعی به نام **Freebuff** طراحی، کدنویسی و
+مستندسازی کرده است.
 
-### Endpoints
+- مجوز: MIT — استفاده، فورک و تغییر آزاد است.
+- فونت: Vazirmatn، مجوز SIL OFL 1.1. فایل مجوز فونت در `public/fonts/OFL.txt` است.
+- سرور DNS: Cloudflare.
 
-| Method | Path | Notes |
-| --- | --- | --- |
-| `POST` | `/dns-query` | Body must be `application/dns-message` |
-| `GET` | `/dns-query?dns=<base64url>` | RFC 8484 GET form |
-| `OPTIONS` | `/dns-query` | CORS preflight, `204` |
-| `GET` | `/` and static files | Served from `public/` through the `ASSETS` binding |
+---
 
-Responses use `Content-Type: application/dns-message` and
-`Cache-Control: max-age=300`. Errors are JSON:
-`{ "status": 400, "error": "bad_dns_message", "message": "…" }`.
+## سوال‌های رایج
 
-Change the resolver with the `DNS_UPSTREAM` var in `wrangler.toml`
-(default `https://cloudflare-dns.com/dns-query`).
+**صفحه باز نمی‌شود.**
+آدرس را با `https://` باز کن. اگر از فایل روی کامپیوتر باز کرده‌ای، کار نمی‌کند.
 
-### Panel screenshot
+**خطای ۴۲۹ می‌بینم.**
+سرور موقتاً تعداد درخواست را کم کرده است. یک دقیقه صبر کن و دوباره بزن.
 
-![DoH Gateway panel](docs/screenshot.png)
+**هیچ نتیجه‌ای نمی‌آید.**
+نوع رکورد را عوض کن. بعضی دامنه‌ها `A` ندارند و فقط `AAAA` دارند.
 
-> The screenshot shows the local `wrangler dev` build of the panel.
+**در GitHub خطای «secret» می‌بینم.**
+یکی از دو مقدار بالا را نساخته‌ای یا اسمش را اشتباه نوشته‌ای.
 
-### Why this exists
+**این سایت امن است؟**
+نه آنالیتیکس دارد، نه کوکی، نه حساب کاربری. هیچ‌جا نام دامنه‌های تو ذخیره
+نمی‌شود.
 
-In Iran, DNS resolution is filtered at the network level: many domains return a
-block page address or no answer at all. The filtering targets the DNS protocol,
-which normally travels in clear text over UDP port 53, so the client cannot tell
-a filtered answer from a real one. DNS-over-HTTPS carries the same query inside
-a TLS connection to a resolver outside the filtered network. This project gives
-a browser user that path without installing a VPN or an app: the query is built
-in JavaScript and sent to a Worker you control, which forwards it to Cloudflare.
-The result is DNS answers only. Other traffic is not tunnelled.
+**می‌توانم آدرس را به همه بدهم؟**
+این سایت برای همه باز است. اگر آدرس را همه‌جا بدهی، ممکن است شلوغ شود. برای
+استفاده عمومی در Cloudflare یک محدودیت درخواست بگذار.
 
-### Project layout
+---
 
-```
-worker.js                 DoH proxy + static asset routing
-wrangler.toml             Worker name, ASSETS binding, DNS_UPSTREAM var
-public/index.html         Single-page bilingual panel
-public/style.css          Design system, RTL, dark/light themes, @font-face
-public/app.js             DNS encoder/decoder (pure JS) + UI logic
-public/fonts/             Vazirmatn Regular/Bold woff2 + OFL.txt
-.github/workflows/deploy.yml  CI deploy with wrangler v4
-```
+## مجوز
 
-### Credits & AI Disclosure
+MIT — فایل [LICENSE](LICENSE) را ببین.
 
-This project was **designed, coded and documented in full by Freebuff**, an AI
-coding agent. The panel and the README state this on purpose.
+---
 
-- Agent: **Freebuff**
-- Font: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar, SIL OFL 1.1 (see `public/fonts/OFL.txt`).
-- Spec: [RFC 8484](https://datatracker.ietf.org/doc/html/rfc8484).
-- Resolver: Cloudflare 1.1.1.1 DoH.
+## English (short)
 
-### Troubleshooting
+**DoH Gateway** is a small site that answers DNS questions from your browser.
+It sends the question over HTTPS to a Cloudflare Worker, and the Worker asks
+Cloudflare's DNS. This works when local DNS is blocked.
 
-**The workflow fails with "Missing secret"**
-Add both `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs the
-*Edit Cloudflare Workers* permission on the right account. A token from a
-different account gives `Authentication error [code: 10000]`.
+Use it:
 
-**CORS error in the console**
-The panel must be opened from the Worker URL, not from `file://`. The Worker
-adds `Access-Control-Allow-Origin: *` on every `/dns-query` response and answers
-`OPTIONS` with `204`. If you put a custom domain in front, keep those headers.
+1. Open the site.
+2. Type a domain, for example `twitter.com`.
+3. Choose `A`.
+4. Press **Resolve**.
 
-**429 or slow answers**
-Cloudflare's DoH endpoint rate limits bursts. Answers are cached for 300
-seconds, so repeated queries are cheap. If you see `upstream_rate_limited`,
-wait a moment or point `DNS_UPSTREAM` at another RFC 8484 resolver
-(for example `https://dns.google/dns-query`).
+To run your own copy: fork this repo, add `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` as GitHub secrets, and push. GitHub Actions deploys the
+Worker for you.
 
-**Empty answer for a valid domain**
-Check the record type. Many CDN names have no `MX`; a domain without IPv4 may
-answer only `AAAA`.
+This is not a VPN. It only carries DNS questions.
 
-### Security notes
-
-- This Worker is an open DNS proxy. Anyone who finds the URL can use it.
-- For a public deployment, add rate limiting before you share the URL. Options:
-  Cloudflare's built-in Rate Limiting rules (dashboard, or the
-  `rate_limiting` binding), Cloudflare Turnstile on the panel, or a simple
-  per-IP counter in a Durable Object.
-- Keep `DNS_UPSTREAM` on an HTTPS endpoint you trust. The Worker does not
-  inspect answers, so a bad upstream can return anything.
-- No analytics, no cookies, no logs of query names are written by this code.
-  Cloudflare still sees requests that pass through it.
-
-### License
-
-MIT — see [LICENSE](LICENSE). Fonts are under the SIL Open Font License 1.1.
+Built by **Freebuff**, an AI agent. License: MIT.
