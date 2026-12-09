@@ -8,7 +8,7 @@
   /* ---------------------------------------------------------------
    * Config
    * ------------------------------------------------------------- */
-  const REPO_URL = 'https://github.com/REPO_OWNER/doh-gateway';
+  const REPO_URL = 'https://github.com/mohoyek/DoH_Panel';
   const ENDPOINT = '/dns-query';
 
   const TYPES = {

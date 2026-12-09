@@ -3,11 +3,10 @@
 DNS-over-HTTPS gateway on Cloudflare Workers. Resolve blocked domains straight
 from your browser. No install, no extension, no VPN.
 
-<!-- Replace OWNER with your GitHub user or organisation after the first push. -->
-[![Deploy to Cloudflare](https://img.shields.io/badge/Deploy%20to-Cloudflare-F6821F?logo=cloudflare&logoColor=white)](https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2FOWNER%2Fdoh-gateway)
+[![Deploy to Cloudflare](https://img.shields.io/badge/Deploy%20to-Cloudflare-F6821F?logo=cloudflare&logoColor=white)](https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2Fmohoyek%2FDoH_Panel)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22d3ee.svg)](LICENSE)
 [![Made with AI](https://img.shields.io/badge/Made%20with-AI%20by%20Freebuff-3b82f6.svg)](#credits--ai-disclosure)
-[![Deploy workflow](https://github.com/OWNER/doh-gateway/actions/workflows/deploy.yml/badge.svg)](https://github.com/OWNER/doh-gateway/actions/workflows/deploy.yml)
+[![Deploy workflow](https://github.com/mohoyek/DoH_Panel/actions/workflows/deploy.yml/badge.svg)](https://github.com/mohoyek/DoH_Panel/actions/workflows/deploy.yml)
 
 ---
 
@@ -33,8 +32,6 @@ from your browser. No install, no extension, no VPN.
 3. یک commit به `main` بزنید. GitHub Actions خودکار دیپلوی می‌کند.
 4. آدرس `https://doh-gateway.<ACCOUNT_ID>.workers.dev` را باز کنید.
 
-> بعد از اولین push، `OWNER` را در README و `REPO_OWNER` را در
-> `public/app.js` با نام کاربری خود عوض کنید تا دکمه‌های GitHub درست شوند.
 
 ### اجرای محلی
 
@@ -66,17 +63,14 @@ RTL-first page that builds and parses DNS messages in plain JavaScript.
 ### 60-second quick start
 
 ```bash
-git clone https://github.com/OWNER/doh-gateway.git
-cd doh-gateway
+git clone https://github.com/mohoyek/DoH_Panel.git
+cd DoH_Panel
 npm install
 npx wrangler login
 npx wrangler deploy --minify
 ```
 
 Then open `https://doh-gateway.<your-account>.workers.dev`.
-
-After the first push, replace `OWNER` in this README and `REPO_OWNER` in
-`public/app.js` with your GitHub user name so the repo links and badges work.
 
 For CI deploys, add the two secrets above and push to `main`.
 
